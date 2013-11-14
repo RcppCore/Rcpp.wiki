@@ -9,7 +9,7 @@ LinkingTo: Rcpp
 as  `Rcpp:::CxxFlags` had been unnecessary for a while.
 
 
-# Moving code to headers
+# Moving Code to headers
 
 The first step of this conversion was to move a lot of code to headers. This was achieved thanks to inlining and generalization through templates. 
 
@@ -17,9 +17,9 @@ The first step of this conversion was to move a lot of code to headers. This was
 
 This is pretty simple. Make a function inline, move it to the headers. Done. 
 
-## api policy design
+## API policy design
 
-If you look into the details, you'll see that classes from the `Rcpp` api are now instantiations of template classes instead of classes. For example, `RObject` looks like this: 
+If you look into the details, you'll see that classes from the `Rcpp` API are now instantiations of template classes instead of classes. For example, `RObject` looks like this: 
 
 ```cpp
 template < template <class> class StoragePolicy > class RObject_Impl : 
@@ -37,13 +37,13 @@ typedef RObject_Impl<PreserveStorage> RObject ;
 So `RObject` is the instantiation of `RObject_Impl` where the storage is controlled by the `PreserveStorage` template. This is policy design class. If you're curious about this, you can look into the 
 [Modern C++ design book](http://en.wikipedia.org/wiki/Modern_C++_Design). 
 
-For most of use it changes nothing. You'll still be able to use `RObject` or any `Rcpp` api class as before. 
+For most of use it changes nothing. You'll still be able to use `RObject` or any `Rcpp` API class as before. 
 
 What the storage policy controls is protection of the underlying `SEXP` from the garbage collector. The `PreserveStorage` template is used as default. It protects the `SEXP` the same way we did before, i.e. with `R_PreserveObject`/`R_ReleaseObject`. 
 
 But we could imagine to create a `LocalStorage` template suitable for `StoragePolicy` that would use the `PROTECT/UNPROTECT` stack instead, or another template doing no protection at all. It sometimes makes sense when we know an object is already protected. For example symbols don't need protection since they're cached.
 
-Anyway, so classes from the `Rcpp` api are now instantiations of policy based templates. 
+Anyway, so classes from the `Rcpp` API are now instantiations of policy based templates. 
 
 # Registered functions
 
