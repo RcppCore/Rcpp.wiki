@@ -1,10 +1,13 @@
 Rcpp is now "header only". Well, not really, but for the purpose of this document that is an accurate enough description. 
 
-This means client packages no longer need `Makevars` and `Makevars.win`, nor need to deal with what we used to call the Rcpp user library. No such thing anymore, we just don't build it anymore. No more need to use `Rcpp:::LdFlags` or `Rcpp:::CxxFlags`. The only thing that is needed from now is: 
+This means client packages no longer need `Makevars` and `Makevars.win`, nor need to deal with what we used to call the Rcpp user library. No such thing anymore, we just don't build it anymore. No more need to use `Rcpp:::LdFlags`. The only thing that is needed from now is: 
 
 ```
 LinkingTo: Rcpp
 ```
+
+as  `Rcpp:::CxxFlags` had been unnecessary for a while.
+
 
 # Moving code to headers
 
@@ -84,5 +87,4 @@ Then in Rcpp headers, we do condition compiling depending on whether we are comp
 ```
 
 In the future, this boiler plate code might be generated automatically by an `Rcpp::register` attribute, but for now it is hand crafted. 
-
 
