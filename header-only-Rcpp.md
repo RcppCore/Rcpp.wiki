@@ -6,6 +6,12 @@ This means client packages no longer need `Makevars` and `Makevars.win`, nor nee
 LinkingTo: Rcpp
 ```
 
+There also appears to be a need for an explicit import statement in the file `NAMESPACE`. Just using `import(Rcpp)` is unfortunately *not* sufficient, but importing a function (actually: any function) works:
+
+```
+importFrom(Rcpp, evalCpp)
+```
+
 as  `Rcpp:::CxxFlags` had been unnecessary for a while.
 
 
