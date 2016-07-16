@@ -1,4 +1,6 @@
-After making changes to the vignettes, please make sure to run them! In order to create the vignettes, you will need to use the following script:
+After making changes to the vignettes, please make sure to run them! For historical reason (such as no `pandoc` integration back in 2010 to 2011 when most of these were written or started) we use the [highlight](https://cloud.r-project.org/web/packages/highlight/index.html) package you need to have installed. You also need a working LaTeX setup.
+
+Then, in order to create the vignettes, you will need to use the following script:
 
 ```r
 #!/usr/bin/Rscript
